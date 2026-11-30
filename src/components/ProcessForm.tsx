@@ -5,17 +5,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { useNavigate, useParams } from "react-router-dom";
+import { z } from "zod";
 import { Process as ProcessType, processService } from "@/services/processService";
-
-interface ProcessFormData {
-  protocol: string;
-  name: string;
-  responsible: string;
-  entrydate: string;
-  deadline: string;
-  status: string;
-  observations: string;
-}
 
 const initialFormData: Omit<ProcessType, 'protocol'> = {
   name: "",
@@ -47,7 +38,7 @@ export function ProcessForm() {
       setFormData(formData);
     } catch (error) {
       console.error('Error loading process:', error);
-      toast.error('2 -Erro ao carregar processo');
+      toast.error('Erro ao carregar processo');
       navigate('/');
     } finally {
       setLoading(false);
@@ -73,8 +64,12 @@ export function ProcessForm() {
       }
       navigate('/');
     } catch (error) {
-      console.error('Error saving process:', error);
-      toast.error('3 - Erro ao salvar processo');
+      if (error instanceof z.ZodError) {
+        toast.error(error.issues[0]?.message ?? 'Dados inválidos');
+      } else {
+        console.error('Error saving process:', error);
+        toast.error('Erro ao salvar processo');
+      }
     } finally {
       setLoading(false);
     }
@@ -90,6 +85,7 @@ export function ProcessForm() {
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder="Digite o nome do processo"
+            maxLength={200}
           />
         </div>
         <div className="space-y-2">
@@ -99,6 +95,7 @@ export function ProcessForm() {
             value={formData.responsible}
             onChange={(e) => setFormData({ ...formData, responsible: e.target.value })}
             placeholder="Digite o nome do responsável"
+            maxLength={120}
           />
         </div>
         <div className="space-y-2">
@@ -140,6 +137,7 @@ export function ProcessForm() {
           value={formData.observations}
           onChange={(e) => setFormData({ ...formData, observations: e.target.value })}
           placeholder="Digite suas observações"
+          maxLength={5000}
           className="min-h-[100px]"
         />
       </div>
