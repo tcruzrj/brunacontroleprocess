@@ -21,12 +21,10 @@ export default function ProcessList() {
   const loadProcesses = async () => {
     try {
       const data = await processService.getAll();
-      console.log('Dados carregados:', data);
       setProcesses(data);
     } catch (error) {
-      console.error('Erro real:', error);
       console.error('Error loading processes:', error);
-      toast.error('5 - Erro ao carregar processos');
+      toast.error('Erro ao carregar processos');
     } finally {
       setLoading(false);
     }
@@ -40,7 +38,7 @@ export default function ProcessList() {
         loadProcesses();
       } catch (error) {
         console.error('Error deleting process:', error);
-        toast.error('5 -  excluir processo');
+        toast.error('Erro ao excluir processo');
       }
     }
   };

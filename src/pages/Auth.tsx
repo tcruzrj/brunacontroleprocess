@@ -28,11 +28,11 @@ const Auth = () => {
         title: "Login realizado com sucesso!",
         description: "Bem-vindo ao sistema de Controle de Processos.",
       });
-    } catch (error: any) {
+    } catch {
       toast({
         variant: "destructive",
         title: "Erro ao fazer login",
-        description: error.message,
+        description: "E-mail ou senha inválidos.",
       });
     } finally {
       setLoading(false);
@@ -56,6 +56,7 @@ const Auth = () => {
                 placeholder="seu@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
                 required
               />
             </div>
@@ -66,6 +67,7 @@ const Auth = () => {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
                 required
               />
             </div>
